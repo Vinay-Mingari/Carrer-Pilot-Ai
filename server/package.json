@@ -1,0 +1,31 @@
+{
+  "name": "careerpilot-ai-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed:demo": "node scripts/seedDemoData.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "bcryptjs": "^2.4.3",
+    "bullmq": "^5.34.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ioredis": "^5.4.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.0.0",
+    "node-cron": "^4.6.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "optionalDependencies": {
+    "playwright": "^1.65.2"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.11"
+  }
+}
