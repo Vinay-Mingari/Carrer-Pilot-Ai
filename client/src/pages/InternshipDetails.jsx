@@ -101,6 +101,14 @@ export default function InternshipDetails() {
           <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-black uppercase tracking-[.15em] text-gold">Matching agent</p><h2 className="mt-1 text-lg font-black">Your fit for this role</h2></div><span className="rounded-full bg-moss/10 px-3 py-1.5 text-sm font-black text-moss">{match ? `${match.score}%` : 'Not scored'}</span></div>
           {match ? <>
             <p className="mt-3 text-sm leading-relaxed text-ink/65">{match.reason}</p>
+            {match.scoreBreakdown && <div className="mt-4 rounded-lg border border-ink/10 bg-paper p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-xs font-black uppercase tracking-wider text-ink/60">How this score was calculated</h3><span className="text-[11px] font-semibold text-ink/45">Rule based on your resume and preferences</span></div>
+              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                <ScoreFactor label="Listed skills" value={`${match.scoreBreakdown.skillPoints}/${match.scoreBreakdown.skillPointsPossible} pts`} detail={`${match.scoreBreakdown.matchedSkillCount} of ${match.scoreBreakdown.requiredSkillCount} requested skills found`} />
+                <ScoreFactor label="Role preference" value={`${match.scoreBreakdown.roleAlignment}/10 pts`} detail={match.scoreBreakdown.roleAlignment ? 'Role matches a preference you set' : 'No role preference match'} />
+                <ScoreFactor label="Location preference" value={`${match.scoreBreakdown.locationAlignment}/10 pts`} detail={match.scoreBreakdown.locationAlignment ? 'Location matches your preference' : 'No location preference match'} />
+              </div>
+            </div>}
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <SkillList title="Matched skills" items={match.matchedSkills} tone="moss" />
               <SkillList title="Skills to strengthen" items={match.missingSkills} tone="coral" />
@@ -143,6 +151,10 @@ export default function InternshipDetails() {
       </section>
     </div>
   );
+}
+
+function ScoreFactor({ label, value, detail }) {
+  return <div className="rounded-md bg-white p-3"><p className="text-[11px] font-bold text-ink/50">{label}</p><p className="mt-1 text-sm font-black text-moss">{value}</p><p className="mt-1 text-[11px] leading-relaxed text-ink/55">{detail}</p></div>;
 }
 
 function SkillList({ title, items = [], tone }) {

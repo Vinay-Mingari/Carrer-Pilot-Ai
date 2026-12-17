@@ -9,11 +9,14 @@ CareerPilot AI is a full-stack agentic internship CRM that helps students discov
 - Replace-on-upload resume behavior with resume history
 - Resume-driven internship discovery with curated and live listings
 - Internship match scores and skill-gap analysis
+- Explainable match scores with a visible breakdown for listed skills, role preferences, and location
 - Per-job resume tailoring and PDF export
 - Application tracker with milestone notifications
 - Analytics dashboard and workflow-agent visualization
 - In-memory storage with automatic demo data, plus MongoDB support
 - Optional Ollama inference with deterministic offline fallbacks
+
+Match scores are deterministic and inspectable: up to 80 points come from required-skill overlap, 10 from a matching role preference, and 10 from a matching location preference. When a role lists no required skills, its skill component uses a neutral 45-point baseline. The role detail page shows this breakdown alongside the matched and missing skills so candidates can judge the recommendation themselves.
 
 ## Tech Stack
 

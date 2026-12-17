@@ -50,6 +50,7 @@ Build a full-stack, AI-powered internship CRM that automates:
     resets the pipeline; the previous resume + its results are archived to a log)
   - Internship discovery (resume-relevant; curated catalog + best-effort live feed)
   - Match scoring
+  - Explainable match scoring: persist and display the skill, role-preference, and location contribution for every score so candidates can inspect how a recommendation was produced.
   - Skill-gap analysis
   - Per-job resume tailoring + PDF export
   - Application tracking (kanban)
